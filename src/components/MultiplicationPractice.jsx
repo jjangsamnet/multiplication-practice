@@ -1,6 +1,6 @@
 // src/components/MultiplicationPractice.jsx
 import React, { useState, useEffect, useRef } from 'react';
-import * as Tone from 'tone';
+// import * as Tone from 'tone';
 import { 
   Trophy, 
   RefreshCw, 
@@ -128,19 +128,7 @@ const MultiplicationPractice = () => {
 
   // 사운드 재생
   const playSound = (type) => {
-    if (!soundEnabled || !synthRef.current) return;
-    
-    try {
-      if (type === 'correct') {
-        synthRef.current.triggerAttackRelease(['C5', 'E5', 'G5'], '8n');
-      } else if (type === 'incorrect') {
-        synthRef.current.triggerAttackRelease(['C3', 'Eb3'], '8n');
-      } else if (type === 'combo') {
-        synthRef.current.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '8n');
-      }
-    } catch (error) {
-      console.error('Sound playback error:', error);
-    }
+
   };
 
   // 답안 확인
