@@ -1,6 +1,6 @@
 // src/components/MultiplicationPractice.jsx
 import React, { useState, useEffect, useRef } from 'react';
-// import * as Tone from 'tone';
+// Tone.js 제거됨
 import { 
   Trophy, 
   RefreshCw, 
@@ -32,7 +32,7 @@ const MultiplicationPractice = () => {
   const [feedback, setFeedback] = useState('');
   const [difficulty, setDifficulty] = useState('easy');
   const [isPlaying, setIsPlaying] = useState(false);
-  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [soundEnabled, setSoundEnabled] = useState(false); // 사운드 비활성화
   const [combo, setCombo] = useState(0);
   const [gameStartTime, setGameStartTime] = useState(null);
   
@@ -45,7 +45,6 @@ const MultiplicationPractice = () => {
   const [userName, setUserName] = useState('');
   const [showNameInput, setShowNameInput] = useState(false);
   
-  const synthRef = useRef(null);
   const inputRef = useRef(null);
 
   // Firebase 인증 초기화
@@ -81,18 +80,6 @@ const MultiplicationPractice = () => {
     setLeaderboard(board);
   };
 
-  // Tone.js 초기화
-  useEffect(() => {
-    synthRef.current = new Tone.PolySynth(Tone.Synth).toDestination();
-    synthRef.current.volume.value = -10;
-    
-    return () => {
-      if (synthRef.current) {
-        synthRef.current.dispose();
-      }
-    };
-  }, []);
-
   // 난이도별 범위 설정
   const getDifficultyRange = () => {
     switch (difficulty) {
@@ -126,9 +113,10 @@ const MultiplicationPractice = () => {
     }
   };
 
-  // 사운드 재생
+  // 사운드 재생 함수 (비활성화)
   const playSound = (type) => {
-
+    // 사운드 기능 제거
+    return;
   };
 
   // 답안 확인
@@ -148,12 +136,7 @@ const MultiplicationPractice = () => {
       setScore(prev => prev + points + comboBonus);
       
       setFeedback(`정답! +${points + comboBonus}점`);
-      
-      if (combo >= 4) {
-        playSound('combo');
-      } else {
-        playSound('correct');
-      }
+      playSound('correct');
     } else {
       setCombo(0);
       setFeedback(`틀렸습니다! 정답: ${currentProblem.answer}`);
@@ -233,8 +216,10 @@ const MultiplicationPractice = () => {
             onClick={() => setSoundEnabled(!soundEnabled)}
             className="sound-toggle"
             title={soundEnabled ? "소리 끄기" : "소리 켜기"}
+            style={{ opacity: 0.5 }}
+            disabled
           >
-            {soundEnabled ? <Volume2 size={24} /> : <VolumeX size={24} />}
+            <VolumeX size={24} />
           </button>
           
           <button
